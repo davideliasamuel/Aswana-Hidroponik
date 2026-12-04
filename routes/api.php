@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthApiController;
+use App\Http\Controllers\Api\OrderApiController;
 use App\Http\Controllers\Api\UserApiController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,4 +24,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/users/{id}', [UserApiController::class, 'update']);
         Route::delete('/users/{id}', [UserApiController::class, 'destroy']);
     });
+
+    // Pesanan Konsumen (Owner & Pekerja)
+    Route::apiResource('orders', OrderApiController::class);
 });
