@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthApiController;
 use App\Http\Controllers\Api\OrderApiController;
+use App\Http\Controllers\Api\PlantingApiController;
 use App\Http\Controllers\Api\UserApiController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,4 +28,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Pesanan Konsumen (Owner & Pekerja)
     Route::apiResource('orders', OrderApiController::class);
+
+    // Modul Meja Tanam & Budidaya (GET Only, Owner & Pekerja)
+    Route::get('/planting-tables', [PlantingApiController::class, 'tables']);
+    Route::get('/planting-tables/{id}', [PlantingApiController::class, 'table']);
+    Route::get('/table-plantings', [PlantingApiController::class, 'plantings']);
 });
