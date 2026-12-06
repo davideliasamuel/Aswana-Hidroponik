@@ -76,7 +76,7 @@
                     Pesanan
                 </a>
                 <a href="{{ route('inventaris') }}"
-                    class="nav-item {{ request()->routeIs('inventaris') ? 'active' : '' }}">
+                    class="nav-item {{ request()->routeIs('inventaris', 'inventory.*') ? 'active' : '' }}">
                     <span class="nav-ico"><x-icon name="box" /></span>
                     Inventaris
                 </a>

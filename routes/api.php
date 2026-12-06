@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Api\AuthApiController;
+use App\Http\Controllers\Api\InventoryItemController;
+use App\Http\Controllers\Api\InventoryLogController;
 use App\Http\Controllers\Api\OrderApiController;
 use App\Http\Controllers\Api\PlantingApiController;
 use App\Http\Controllers\Api\UserApiController;
@@ -18,6 +20,11 @@ Route::middleware('auth:sanctum')->group(function () {
     // Read Users (Owner & Pekerja bisa akses GET)
     Route::get('/users', [UserApiController::class, 'index']);
     Route::get('/users/{id}', [UserApiController::class, 'show']);
+
+    // Read Inventaris & Mutasi Stok (semua user yang login bisa akses GET)
+    Route::get('/inventory-items', [InventoryItemController::class, 'index']);
+    Route::get('/inventory-items/{id}', [InventoryItemController::class, 'show']);
+    Route::get('/inventory-logs', [InventoryLogController::class, 'index']);
 
     // Create, Update, Delete Users (Dikunci khusus role:owner)
     Route::middleware('role:owner')->group(function () {

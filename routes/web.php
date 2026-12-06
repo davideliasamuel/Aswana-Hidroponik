@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\InventoryLogController;
 use App\Http\Controllers\PlantingTableController;
 use App\Http\Controllers\TablePlantingController;
 use App\Http\Controllers\UserController;
@@ -18,6 +20,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::resource('inventory', InventoryController::class)->except(['show']);
+    Route::get('/inventory-logs', [InventoryLogController::class, 'index'])->name('inventory.logs');
+    Route::post('/inventory-logs', [InventoryLogController::class, 'store'])->name('inventory.logs.store');
 
     // Modul Meja Tanam & Budidaya (Anggota 2)
     Route::resource('tables', PlantingTableController::class)->except(['show']);
@@ -33,11 +38,7 @@ Route::middleware('auth')->group(function () {
         'message' => 'Modul Pesanan akan tampil di sini setelah terhubung dengan data pesanan.',
     ])->name('pesanan');
 
-    Route::view('/inventaris', 'soon', [
-        'heading' => 'Inventaris',
-        'icon' => 'box',
-        'message' => 'Modul Inventaris akan tampil di sini setelah terhubung dengan data gudang.',
-    ])->name('inventaris');
+    Route::redirect('/inventaris', '/inventory')->name('inventaris');
 
     Route::middleware('role:owner')->group(function () {
         Route::resource('users', UserController::class)->except(['show']);
