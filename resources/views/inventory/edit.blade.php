@@ -1,16 +1,18 @@
 @extends('layouts.app')
 
 @section('title', 'Edit Item - Aswana Hidroponik')
+@section('screen', 'Edit Item')
+@section('back', route('inventory.index'))
 
 @section('content')
-<h1 class="mb-1 text-2xl font-bold text-emerald-800">Edit Item Inventaris</h1>
-<p class="mb-5 text-sm text-slate-500">
-    Stok saat ini: <strong>{{ $item->stock }} {{ $item->unit }}</strong>
-    (ubah lewat menu Mutasi Stok)
-</p>
+@include('inventory._styles')
 
-<div class="max-w-2xl rounded-lg border border-emerald-100 bg-white p-6 shadow-sm">
-    <form action="{{ route('inventory.update', $item) }}" method="POST">
+<div class="inv">
+    <p class="inv-note">
+        Stok saat ini: <strong>{{ $item->stock }} {{ $item->unit }}</strong>. Ubah stok lewat menu Mutasi Stok.
+    </p>
+
+    <form action="{{ route('inventory.update', $item) }}" method="POST" class="inv-form">
         @csrf
         @method('PUT')
         @include('inventory._form')
