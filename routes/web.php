@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\InventoryController;
+use App\Http\Controllers\InventoryLogController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,6 +18,9 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [AuthController::class, 'dashboard'])->name('dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+    Route::resource('inventory', InventoryController::class)->except(['show']);
+    Route::get('/inventory-logs', [InventoryLogController::class, 'index'])->name('inventory.logs');
+    Route::post('/inventory-logs', [InventoryLogController::class, 'store'])->name('inventory.logs.store');
 
     Route::middleware('role:owner')->group(function () {
         Route::resource('users', UserController::class)->except(['show']);

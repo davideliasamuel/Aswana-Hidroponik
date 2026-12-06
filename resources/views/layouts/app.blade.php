@@ -14,6 +14,7 @@
                 <a href="{{ route('dashboard') }}" class="font-bold text-lg tracking-wide">Aswana Hidroponik</a>
                 <div class="flex items-center gap-4 text-sm">
                     <a href="{{ route('dashboard') }}" class="hover:underline">Dashboard</a>
+                    <a href="{{ route('inventory.index') }}" class="hover:underline font-medium">Inventaris</a>
                     @if(auth()->user()->role === 'owner')
                         <a href="{{ route('users.index') }}" class="hover:underline font-medium">Manajemen User</a>
                     @endif
