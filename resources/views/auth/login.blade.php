@@ -162,7 +162,7 @@
         <span class="bar top"></span>
 
         <div class="head">
-            <img src="{{ asset('images/logo.png') }}" alt="Logo Aswana Hidroponik" class="logo">
+            <img src="{{ asset('images/Logo.png') }}" alt="Logo Aswana Hidroponik" class="logo">
 
             <h1>Selamat Datang Kembali</h1>
             <p class="subtitle">Senang melihat Anda kembali. Masuk ke akun Aswana Hidroponik di bawah ini.</p>

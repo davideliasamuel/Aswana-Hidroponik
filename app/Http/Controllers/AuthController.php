@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Order;
+use App\Models\PlantingTable;
+use App\Models\TablePlanting;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -70,7 +73,69 @@ class AuthController extends Controller
         $totalOwner = User::where('role', 'owner')->count();
         $totalPekerja = User::where('role', 'pekerja')->count();
 
-        return view('dashboard', compact('totalUsers', 'totalOwner', 'totalPekerja'));
+        $totalMeja = PlantingTable::count();
+        $totalKapasitas = (int) PlantingTable::sum('kapasitas_lubang');
+        $totalTanamanAktif = (int) TablePlanting::where('status', 'aktif')->sum('jumlah_tanam');
+        $sisaLubang = max(0, $totalKapasitas - $totalTanamanAktif);
+        $totalSiklusPanen = TablePlanting::where('status', 'panen')->count();
+
+        // Ringkasan pesanan minggu ini (Senin–Minggu).
+        $startOfWeek = now()->startOfWeek();
+        $weekDays = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
+        $weeklySales = [];
+
+        for ($i = 0; $i < 7; $i++) {
+            $day = $startOfWeek->copy()->addDays($i);
+
+            $weeklySales[] = (int) Order::query()
+                ->whereDate('tanggal_pesanan', $day->toDateString())
+                ->sum('total_ikat');
+        }
+
+        $weeklyOrderTotal = Order::query()
+            ->whereBetween('tanggal_pesanan', [
+                $startOfWeek->toDateString(),
+                now()->endOfWeek()->toDateString(),
+            ])
+            ->count();
+
+        $todayOrderCount = Order::query()
+            ->whereDate('tanggal_pesanan', now()->toDateString())
+            ->count();
+
+        $pendingBatches = Order::query()
+            ->where('status', 'perlu_dipersiapkan')
+            ->count();
+
+        $siapPanenCount = TablePlanting::query()
+            ->where('status', 'aktif')
+            ->get()
+            ->filter(fn (TablePlanting $planting) => $planting->stage === 'siap_panen')
+            ->count();
+
+        $nextHarvest = TablePlanting::with('plantingTable')
+            ->where('status', 'aktif')
+            ->whereNotNull('tanggal_panen')
+            ->orderBy('tanggal_panen')
+            ->first();
+
+        return view('dashboard', compact(
+            'totalUsers',
+            'totalOwner',
+            'totalPekerja',
+            'totalMeja',
+            'totalKapasitas',
+            'totalTanamanAktif',
+            'sisaLubang',
+            'totalSiklusPanen',
+            'weekDays',
+            'weeklySales',
+            'weeklyOrderTotal',
+            'todayOrderCount',
+            'pendingBatches',
+            'siapPanenCount',
+            'nextHarvest'
+        ));
     }
 
     public function logout(Request $request)

@@ -2,53 +2,88 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0F4D33">
     <title>@yield('title', 'Aswana Hidroponik')</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
-<body class="bg-emerald-50/50 text-slate-800 min-h-screen">
-    @auth
-    <nav class="bg-emerald-700 text-white shadow">
-        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-6">
-                <a href="{{ route('dashboard') }}" class="font-bold text-lg tracking-wide">Aswana Hidroponik</a>
-                <div class="flex items-center gap-4 text-sm">
-                    <a href="{{ route('dashboard') }}" class="hover:underline">Dashboard</a>
-                    <a href="{{ route('inventory.index') }}" class="hover:underline font-medium">Inventaris</a>
-                    @if(auth()->user()->role === 'owner')
-                        <a href="{{ route('users.index') }}" class="hover:underline font-medium">Manajemen User</a>
-                    @endif
-                </div>
-            </div>
-            <div class="flex items-center gap-3 text-sm">
-                <span class="bg-emerald-800 px-2.5 py-1 rounded-full text-xs">
-                    {{ auth()->user()->name }} ({{ strtoupper(auth()->user()->role) }})
+<body>
+    <div class="app-frame">
+        @hasSection('screen')
+            <header class="app-header">
+                <a href="@yield('back', route('dashboard'))" class="icon-btn" aria-label="Kembali">
+                    <x-icon name="arrow-left" />
+                </a>
+                <span class="app-logo">
+                    <x-icon name="leaf" />
                 </span>
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-xs font-semibold">
-                        Logout
-                    </button>
-                </form>
-            </div>
-        </div>
-    </nav>
-    @endauth
+                <div class="app-title screen-title">@yield('screen')</div>
+            </header>
 
-    <main class="max-w-5xl mx-auto px-4 py-6">
-        @if(session('success'))
-            <div class="mb-4 p-3 rounded-lg bg-emerald-100 border border-emerald-300 text-emerald-800 text-sm">
-                {{ session('success') }}
-            </div>
+            <main class="app-content no-nav">
+        @else
+            <header class="app-header">
+                <span class="app-logo">
+                    <x-icon name="leaf" />
+                </span>
+                <div>
+                    <div class="app-title">Aswana Hidroponik</div>
+                    <div class="app-subtitle">@yield('page', 'Beranda')</div>
+                </div>
+            </header>
+
+            <main class="app-content">
         @endif
 
-        @if(session('error'))
-            <div class="mb-4 p-3 rounded-lg bg-red-100 border border-red-300 text-red-800 text-sm">
-                {{ session('error') }}
-            </div>
-        @endif
+            @if (session('success'))
+                <div class="alert ok">
+                    <x-icon name="check" />
+                    <span>{{ session('success') }}</span>
+                </div>
+            @endif
 
-        @yield('content')
-    </main>
+            @if (session('error'))
+                <div class="alert err">
+                    <x-icon name="alert" />
+                    <span>{{ session('error') }}</span>
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+
+        @yield('fab')
+
+        @sectionMissing('screen')
+            <nav class="bottom-nav">
+                <a href="{{ route('dashboard') }}"
+                    class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                    <span class="nav-ico"><x-icon name="home" /></span>
+                    Beranda
+                </a>
+                <a href="{{ route('tables.index') }}"
+                    class="nav-item {{ request()->routeIs('tables.*', 'plantings.*') ? 'active' : '' }}">
+                    <span class="nav-ico"><x-icon name="sprout" /></span>
+                    Meja
+                </a>
+                <a href="{{ route('pesanan') }}"
+                    class="nav-item {{ request()->routeIs('pesanan') ? 'active' : '' }}">
+                    <span class="nav-ico"><x-icon name="receipt" /></span>
+                    Pesanan
+                </a>
+                <a href="{{ route('inventaris') }}"
+                    class="nav-item {{ request()->routeIs('inventaris') ? 'active' : '' }}">
+                    <span class="nav-ico"><x-icon name="box" /></span>
+                    Inventaris
+                </a>
+            </nav>
+        @endif
+    </div>
+
+    @stack('scripts')
 </body>
 </html>

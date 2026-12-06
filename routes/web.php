@@ -3,6 +3,8 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\InventoryLogController;
+use App\Http\Controllers\PlantingTableController;
+use App\Http\Controllers\TablePlantingController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +23,22 @@ Route::middleware('auth')->group(function () {
     Route::resource('inventory', InventoryController::class)->except(['show']);
     Route::get('/inventory-logs', [InventoryLogController::class, 'index'])->name('inventory.logs');
     Route::post('/inventory-logs', [InventoryLogController::class, 'store'])->name('inventory.logs.store');
+
+    // Modul Meja Tanam & Budidaya (Anggota 2)
+    Route::resource('tables', PlantingTableController::class)->except(['show']);
+    Route::get('/plantings', [TablePlantingController::class, 'index'])->name('plantings.index');
+    Route::post('/plantings', [TablePlantingController::class, 'store'])->name('plantings.store');
+    Route::post('/plantings/{planting}/harvest', [TablePlantingController::class, 'harvest'])->name('plantings.harvest');
+    Route::delete('/plantings/{planting}', [TablePlantingController::class, 'destroy'])->name('plantings.destroy');
+
+    // Tab Pesanan & Inventaris (modul anggota lain — placeholder)
+    Route::view('/pesanan', 'soon', [
+        'heading' => 'Pesanan',
+        'icon' => 'receipt',
+        'message' => 'Modul Pesanan akan tampil di sini setelah terhubung dengan data pesanan.',
+    ])->name('pesanan');
+
+    Route::redirect('/inventaris', '/inventory')->name('inventaris');
 
     Route::middleware('role:owner')->group(function () {
         Route::resource('users', UserController::class)->except(['show']);
